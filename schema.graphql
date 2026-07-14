@@ -1,0 +1,602 @@
+type Query {
+  work(id: ID!): Work
+  workRelation(id: ID!): WorkRelation
+  subjectLink(id: ID!): WorkSubjectLink
+  responsibilityAssignment(id: ID!): ResponsibilityAssignment
+  workSurfaceClaim(id: ID!): WorkSurfaceClaim
+}
+
+type Mutation {
+  recognizeWork(input: RecognizeWorkCommandInput!): RecognizeWorkPayload!
+  reviseWorkCriteria(input: ReviseWorkCriteriaCommandInput!): ReviseWorkCriteriaPayload!
+  commitParticipation(input: CommitParticipationCommandInput!): CommitParticipationPayload!
+  withdrawParticipation(input: WithdrawParticipationCommandInput!): WithdrawParticipationPayload!
+  revokeParticipation(input: RevokeParticipationCommandInput!): RevokeParticipationPayload!
+  submitContribution(input: SubmitContributionCommandInput!): SubmitContributionPayload!
+  submitOutcomeRevision(input: SubmitOutcomeRevisionCommandInput!): SubmitOutcomeRevisionPayload!
+  recordDecision(input: RecordDecisionCommandInput!): RecordDecisionPayload!
+  completeWork(input: CompleteWorkCommandInput!): CompleteWorkPayload!
+  invalidateWorkClosure(input: InvalidateWorkClosureCommandInput!): InvalidateWorkClosurePayload!
+  cancelWork(input: CancelWorkCommandInput!): CancelWorkPayload!
+  expireWork(input: ExpireWorkCommandInput!): ExpireWorkPayload!
+  supersedeWork(input: SupersedeWorkCommandInput!): SupersedeWorkPayload!
+  establishSuccessorRelation(input: EstablishSuccessorRelationCommandInput!): EstablishSuccessorRelationPayload!
+  establishWorkRelation(input: EstablishWorkRelationCommandInput!): EstablishWorkRelationPayload!
+  establishSubjectLink(input: EstablishSubjectLinkCommandInput!): EstablishSubjectLinkPayload!
+  supersedeSubjectLink(input: SupersedeSubjectLinkCommandInput!): SupersedeSubjectLinkPayload!
+  expireSubjectLink(input: ExpireSubjectLinkCommandInput!): ExpireSubjectLinkPayload!
+  assignResponsibility(input: AssignResponsibilityCommandInput!): AssignResponsibilityPayload!
+  reassignResponsibility(input: ReassignResponsibilityCommandInput!): ReassignResponsibilityPayload!
+  releaseResponsibility(input: ReleaseResponsibilityCommandInput!): ReleaseResponsibilityPayload!
+  establishWorkSurfaceClaim(input: EstablishWorkSurfaceClaimCommandInput!): EstablishWorkSurfaceClaimPayload!
+  renewWorkSurfaceClaim(input: RenewWorkSurfaceClaimCommandInput!): RenewWorkSurfaceClaimPayload!
+  requestWorkSurfaceClaim(input: RequestWorkSurfaceClaimCommandInput!): RequestWorkSurfaceClaimPayload!
+  transferWorkSurfaceClaim(input: TransferWorkSurfaceClaimCommandInput!): TransferWorkSurfaceClaimPayload!
+  withdrawWorkSurfaceClaimRequest(input: WithdrawWorkSurfaceClaimRequestCommandInput!): WithdrawWorkSurfaceClaimRequestPayload!
+  releaseWorkSurfaceClaim(input: ReleaseWorkSurfaceClaimCommandInput!): ReleaseWorkSurfaceClaimPayload!
+  expireWorkSurfaceClaim(input: ExpireWorkSurfaceClaimCommandInput!): ExpireWorkSurfaceClaimPayload!
+}
+
+input RecognizeWorkCommandInput {
+  commandId: ID!
+  recognitionGrantRef: ID!
+}
+
+input ReviseWorkCriteriaCommandInput {
+  commandId: ID!
+  criteriaRevisionGrantRef: ID!
+}
+
+input CommitParticipationCommandInput {
+  commandId: ID!
+  participationAcceptanceGrantRef: ID!
+}
+
+input WithdrawParticipationCommandInput {
+  commandId: ID!
+  participationWithdrawalGrantRef: ID!
+}
+
+input RevokeParticipationCommandInput {
+  commandId: ID!
+  participationRevocationGrantRef: ID!
+}
+
+input SubmitContributionCommandInput {
+  commandId: ID!
+  contributionGrantRef: ID!
+}
+
+input SubmitOutcomeRevisionCommandInput {
+  commandId: ID!
+  outcomeRevisionGrantRef: ID!
+}
+
+input RecordDecisionCommandInput {
+  commandId: ID!
+  outcomeDecisionGrantRef: ID!
+}
+
+input CompleteWorkCommandInput {
+  commandId: ID!
+  completionAuthorityRef: ID!
+}
+
+input InvalidateWorkClosureCommandInput {
+  commandId: ID!
+  closureInvalidationGrantRef: ID!
+}
+
+input CancelWorkCommandInput {
+  commandId: ID!
+  workCancellationGrantRef: ID!
+}
+
+input ExpireWorkCommandInput {
+  commandId: ID!
+  workExpirationGrantRef: ID!
+}
+
+input SupersedeWorkCommandInput {
+  commandId: ID!
+  workReplacementGrantRef: ID!
+}
+
+input EstablishSuccessorRelationCommandInput {
+  commandId: ID!
+  successorRelationGrantRef: ID!
+}
+
+input EstablishWorkRelationCommandInput {
+  commandId: ID!
+  workRelationGrantRef: ID!
+}
+
+input EstablishSubjectLinkCommandInput { commandId: ID!, subjectLinkEstablishmentGrantRef: ID! }
+input SupersedeSubjectLinkCommandInput { commandId: ID!, subjectLinkSupersessionGrantRef: ID! }
+input ExpireSubjectLinkCommandInput { commandId: ID!, subjectLinkExpirationGrantRef: ID! }
+input AssignResponsibilityCommandInput { commandId: ID!, responsibilityAssignmentGrantRef: ID! }
+input ReassignResponsibilityCommandInput { commandId: ID!, responsibilityReassignmentGrantRef: ID! }
+input ReleaseResponsibilityCommandInput { commandId: ID!, responsibilityReleaseGrantRef: ID! }
+input EstablishWorkSurfaceClaimCommandInput { commandId: ID!, surfaceClaimRequestGrantRef: ID! }
+input RenewWorkSurfaceClaimCommandInput { commandId: ID!, surfaceClaimRequestGrantRef: ID! }
+input RequestWorkSurfaceClaimCommandInput { commandId: ID!, surfaceClaimRequestGrantRef: ID! }
+input TransferWorkSurfaceClaimCommandInput { commandId: ID!, surfaceClaimTransferGrantRef: ID! }
+input WithdrawWorkSurfaceClaimRequestCommandInput { commandId: ID!, surfaceClaimRequestWithdrawalGrantRef: ID! }
+input ReleaseWorkSurfaceClaimCommandInput { commandId: ID!, surfaceClaimReleaseGrantRef: ID! }
+input ExpireWorkSurfaceClaimCommandInput { commandId: ID!, surfaceClaimExpiryGrantRef: ID! }
+
+type RecognizeWorkPayload {
+  work: RecognizedWork!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type ReviseWorkCriteriaPayload {
+  revised: WorkCriteriaRevised!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type WorkCriteriaRevised {
+  criteriaRevisionGrantRef: ID!
+  workId: ID!
+  workVersion: Int!
+  priorCriteriaVersion: Int!
+  criteriaVersion: Int!
+  criteriaEvidenceHash: String!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  revisionEvidenceRef: ID!
+  intentContinuityEvidenceRef: ID!
+  revisedAt: String!
+}
+
+type CommitParticipationPayload {
+  committed: ParticipationCommitted!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type ParticipationCommitted {
+  grantRef: ID!
+  commitmentId: ID!
+  commitmentVersion: Int!
+  proposalRef: ID!
+  workId: ID!
+  workVersion: Int!
+  workEligibilityEvidenceHash: String!
+  workerNamespace: String!
+  workerRef: ID!
+  workerLifetime: String!
+  roleNamespace: String!
+  roleName: String!
+  roleSchemaVersion: Int!
+  responsibilityScope: String!
+  capabilityEvidenceRefs: [ID!]!
+  authorityEvidenceRef: ID!
+  acceptedByRef: ID!
+  delegatedByRef: ID
+  accountabilityChain: [ID!]!
+  acceptedAt: String!
+  validFrom: String!
+  validUntil: String
+}
+
+type WithdrawParticipationPayload {
+  withdrawn: ParticipationWithdrawn!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type ParticipationWithdrawn {
+  grantRef: ID!
+  commitmentId: ID!
+  commitmentVersion: Int!
+  workId: ID!
+  workerNamespace: String!
+  workerRef: ID!
+  reasonCode: String!
+  policyRef: ID!
+  policyVersion: Int!
+  workerIdentityEvidenceRef: ID!
+  withdrawalEvidenceRef: ID!
+  grantedAt: String!
+}
+
+type RevokeParticipationPayload {
+  revoked: ParticipationRevoked!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type ParticipationRevoked {
+  grantRef: ID!
+  commitmentId: ID!
+  commitmentVersion: Int!
+  workId: ID!
+  reasonCode: String!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  revocationEvidenceRef: ID!
+  grantedAt: String!
+}
+
+type SubmitContributionPayload {
+  contribution: Contribution!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type SubmitOutcomeRevisionPayload {
+  outcome: OutcomeRevision!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type RecordDecisionPayload {
+  decision: DecisionRecord!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type CompleteWorkPayload {
+  completed: WorkCompleted!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type InvalidateWorkClosurePayload {
+  invalidated: WorkClosureInvalidated!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type WorkClosureInvalidated {
+  closureInvalidationGrantRef: ID!
+  workId: ID!
+  workVersion: Int!
+  invalidatedEpoch: Int!
+  nextClosureEpoch: Int!
+  reason: String!
+  priorEvidenceHash: String!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  correctionEvidenceRef: ID!
+  supersedingDecisionRecordRef: ID
+  invalidatedAt: String!
+}
+
+type CancelWorkPayload {
+  cancelled: WorkCancelled!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type WorkCancelled {
+  grantRef: ID!
+  workId: ID!
+  workVersion: Int!
+  reasonCode: String!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  stopDecisionEvidenceRef: ID!
+  cancelledAt: String!
+}
+
+type ExpireWorkPayload {
+  expired: WorkExpired!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type WorkExpired {
+  grantRef: ID!
+  workId: ID!
+  workVersion: Int!
+  reasonCode: String!
+  policyRef: ID!
+  policyVersion: Int!
+  deadlineAt: String!
+  evaluatedAt: String!
+  evaluationEvidenceRef: ID!
+}
+
+type SupersedeWorkPayload {
+  superseded: WorkSuperseded!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type WorkSuperseded {
+  grantRef: ID!
+  priorWorkId: ID!
+  priorWorkVersion: Int!
+  workVersion: Int!
+  successorWorkId: ID!
+  successorWorkVersion: Int!
+  successorRecognitionEvidenceHash: String!
+  reasonCode: String!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  replacementEvidenceRef: ID!
+  grantedAt: String!
+}
+
+type WorkCompleted {
+  workId: ID!
+  workVersion: Int!
+  closureEpoch: Int!
+  completionAuthorityRef: ID!
+  decisionSetHash: String!
+  evidenceHash: String!
+  evaluatedAt: String!
+}
+
+type EstablishSuccessorRelationPayload {
+  established: SuccessorRelationEstablished!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type EstablishWorkRelationPayload {
+  established: WorkRelationEstablished!
+  replayed: Boolean!
+  consistency: ConsistencyReceipt!
+}
+
+type WorkRelationEstablished {
+  grantRef: ID!
+  relationId: ID!
+  relationVersion: Int!
+  graphPartitionKey: ID!
+  graphVersion: Int!
+  fromWorkId: ID!
+  fromWorkVersion: Int!
+  fromRecognitionEvidenceHash: String!
+  toWorkId: ID!
+  toWorkVersion: Int!
+  toRecognitionEvidenceHash: String!
+  kind: String!
+  provenanceRef: ID!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  establishedAt: String!
+}
+
+type EstablishSubjectLinkPayload { linked: WorkSubjectLinked!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type SupersedeSubjectLinkPayload { superseded: WorkSubjectLinkSuperseded!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type ExpireSubjectLinkPayload { expired: WorkSubjectLinkExpired!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type AssignResponsibilityPayload { assigned: ExclusiveResponsibilityAssigned!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type ReassignResponsibilityPayload { reassigned: ExclusiveResponsibilityReassigned!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type ReleaseResponsibilityPayload { released: ExclusiveResponsibilityReleased!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type EstablishWorkSurfaceClaimPayload { granted: WorkSurfaceClaimGranted!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type RenewWorkSurfaceClaimPayload { renewed: WorkSurfaceClaimRenewed!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type RequestWorkSurfaceClaimPayload { queued: WorkSurfaceClaimQueued!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type TransferWorkSurfaceClaimPayload { transferred: WorkSurfaceClaimTransferred!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type WithdrawWorkSurfaceClaimRequestPayload { withdrawn: WorkSurfaceClaimRequestWithdrawn!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type ReleaseWorkSurfaceClaimPayload { released: WorkSurfaceClaimReleased!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+type ExpireWorkSurfaceClaimPayload { expired: WorkSurfaceClaimExpired!, replayed: Boolean!, consistency: ConsistencyReceipt! }
+
+type SurfaceReference { ownerNamespace: String!, ref: ID!, version: Int!, evidenceHash: String! }
+type CollisionScopeReference { ownerNamespace: String!, ref: ID!, version: Int!, evidenceHash: String! }
+type WorkSurfaceClaimGranted { grantRef: ID!, requestId: ID!, claimId: ID!, claimVersion: Int!, workId: ID!, candidateCommitmentId: ID!, surface: SurfaceReference!, collisionScope: CollisionScopeReference!, leaseRef: ID!, leaseExpiresAt: String!, policyRef: ID!, policyVersion: Int!, authorityEvidenceRef: ID!, grantedAt: String! }
+type WorkSurfaceClaimRenewed { grantRef: ID!, requestId: ID!, claimId: ID!, priorVersion: Int!, claimVersion: Int!, candidateCommitmentId: ID!, leaseRef: ID!, leaseExpiresAt: String!, grantedAt: String! }
+type WorkSurfaceClaimQueued { grantRef: ID!, requestId: ID!, claimId: ID!, claimVersion: Int!, holderCommitmentId: ID!, workId: ID!, candidateCommitmentId: ID!, surface: SurfaceReference!, collisionScope: CollisionScopeReference!, leaseExpiresAt: String!, grantedAt: String! }
+type WorkSurfaceClaimTransferred { grantRef: ID!, claimId: ID!, priorVersion: Int!, claimVersion: Int!, fromCommitmentId: ID!, toRequestId: ID!, toCommitmentId: ID!, cause: String!, leaseRef: ID!, leaseExpiresAt: String!, grantedAt: String! }
+type WorkSurfaceClaimRequestWithdrawn { grantRef: ID!, claimId: ID!, priorVersion: Int!, claimVersion: Int!, requestId: ID!, commitmentId: ID!, reason: String!, grantedAt: String! }
+type WorkSurfaceClaimReleased { grantRef: ID!, claimId: ID!, priorVersion: Int!, claimVersion: Int!, fromCommitmentId: ID!, reason: String!, grantedAt: String! }
+type WorkSurfaceClaimExpired { grantRef: ID!, claimId: ID!, priorVersion: Int!, claimVersion: Int!, fromCommitmentId: ID!, leaseRef: ID!, leaseExpiresAt: String!, evaluatedAt: String!, grantedAt: String! }
+
+type SubjectLinkDefinition {
+  workId: ID!
+  subjectContext: String!
+  subjectType: String!
+  subjectRef: ID!
+  relationshipNamespace: String!
+  relationshipName: String!
+  relationshipSchemaVersion: Int!
+  validFrom: String!
+  validUntil: String
+  provenanceRef: ID!
+  authorityEvidenceRef: ID!
+}
+
+type WorkSubjectLinked { grantRef: ID!, linkId: ID!, linkVersion: Int!, definition: SubjectLinkDefinition!, workRecognitionEvidenceHash: String!, policyRef: ID!, policyVersion: Int!, grantedAt: String! }
+type WorkSubjectLinkSuperseded { grantRef: ID!, linkId: ID!, priorVersion: Int!, linkVersion: Int!, prior: SubjectLinkDefinition!, current: SubjectLinkDefinition!, reason: String!, policyRef: ID!, policyVersion: Int!, authorityEvidenceRef: ID!, grantedAt: String! }
+type WorkSubjectLinkExpired { grantRef: ID!, linkId: ID!, workId: ID!, priorVersion: Int!, linkVersion: Int!, reason: String!, policyRef: ID!, policyVersion: Int!, authorityEvidenceRef: ID!, expirationEvidenceRef: ID!, expiredAt: String!, grantedAt: String! }
+
+type ExclusiveResponsibilityAssigned {
+  grantRef: ID!, assignmentId: ID!, assignmentVersion: Int!, workId: ID!, workVersion: Int!, workEligibilityEvidenceHash: String!, responsibilityScope: String!, candidateCommitmentId: ID!, candidateCommitmentVersion: Int!, candidateEvidenceHash: String!, policyRef: ID!, policyVersion: Int!, authorityEvidenceRef: ID!, grantedAt: String!
+}
+type ExclusiveResponsibilityReassigned {
+  grantRef: ID!, assignmentId: ID!, priorVersion: Int!, assignmentVersion: Int!, workId: ID!, workVersion: Int!, workEligibilityEvidenceHash: String!, responsibilityScope: String!, fromCommitmentId: ID!, toCommitmentId: ID!, toCommitmentVersion: Int!, toCandidateEvidenceHash: String!, transferRef: ID!, policyRef: ID!, policyVersion: Int!, authorityEvidenceRef: ID!, grantedAt: String!
+}
+type ExclusiveResponsibilityReleased {
+  grantRef: ID!, assignmentId: ID!, priorVersion: Int!, assignmentVersion: Int!, workId: ID!, responsibilityScope: String!, fromCommitmentId: ID!, reason: String!, policyRef: ID!, policyVersion: Int!, authorityEvidenceRef: ID!, releaseEvidenceRef: ID!, grantedAt: String!
+}
+
+type SuccessorRelationEstablished {
+  grantRef: ID!
+  relationId: ID!
+  graphPartitionKey: ID!
+  graphVersion: Int!
+  priorWorkId: ID!
+  priorClosureEpoch: Int!
+  priorClosureEvidenceHash: String!
+  successorWorkId: ID!
+  successorWorkVersion: Int!
+  successorRecognitionEvidenceHash: String!
+  reasonRef: ID!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  establishedAt: String!
+}
+
+type DecisionRecord {
+  grantRef: ID!
+  id: ID!
+  workId: ID!
+  workVersion: Int!
+  outcomeRevisionRef: ID!
+  criteriaOwnerNamespace: String!
+  criteriaRef: ID!
+  criteriaVersion: Int!
+  criteriaEvidenceHash: String!
+  contributionSetHash: String!
+  kind: String!
+  decidedByNamespace: String!
+  decidedByRef: ID!
+  participationRef: ID!
+  participationVersion: Int!
+  responsibilityScope: String!
+  authorityEvidenceRef: ID!
+  evidenceSnapshotHash: String!
+  rationaleRef: ID!
+  decidedAt: String!
+}
+
+type OutcomeRevision {
+  revisionGrantRef: ID!
+  contributionEvidenceGrantRef: ID!
+  authorityEvidenceRef: ID!
+  outcomeId: ID!
+  workId: ID!
+  workVersion: Int!
+  revision: Int!
+  criteriaOwnerNamespace: String!
+  criteriaRef: ID!
+  criteriaVersion: Int!
+  contributionSetHash: String!
+  evidenceHash: String!
+  submittedAt: String!
+}
+
+type Contribution {
+  grantRef: ID!
+  id: ID!
+  workId: ID!
+  workVersion: Int!
+  workerNamespace: String!
+  workerRef: ID!
+  participationRef: ID!
+  participationVersion: Int!
+  responsibilityScope: String!
+  kind: String!
+  contentRef: ID
+  evidenceHash: String!
+  supersedesRef: ID
+  authorityEvidenceRef: ID!
+  submittedAt: String!
+}
+
+type RecognizedWork {
+  id: ID!
+  version: Int!
+  recognitionGrantRef: ID!
+  intentRef: ID!
+  criteriaRef: ID!
+  authorityNamespace: String!
+  authorityRef: ID!
+  recognizedAt: String!
+}
+
+type Work {
+  id: ID!
+  version: Int!
+  state: String!
+  intentRef: ID!
+  criteriaRef: ID!
+  criteriaVersion: Int!
+  criteriaEvidenceHash: String!
+  authorityNamespace: String!
+  authorityRef: ID!
+  recognitionGrantRef: ID!
+  projectionCursor: Int!
+  contributionCount: Int!
+  outcomeCount: Int!
+  decisionCount: Int!
+  completionCount: Int!
+  closureInvalidationCount: Int!
+  cancellationCount: Int!
+  expirationCount: Int!
+  supersessionCount: Int!
+  criteriaRevisionCount: Int!
+  participationCount: Int!
+  unendedParticipationCount: Int!
+  participationWithdrawalCount: Int!
+  participationRevocationCount: Int!
+  successorCount: Int!
+  outgoingRelationCount: Int!
+  incomingRelationCount: Int!
+  subjectLinkCount: Int!
+  activeSubjectLinkCount: Int!
+  responsibilityAssignmentCount: Int!
+  activeResponsibilityAssignmentCount: Int!
+  workSurfaceClaimCount: Int!
+  activeWorkSurfaceClaimCount: Int!
+  recognizedAt: String!
+}
+
+type WorkRelation {
+  id: ID!
+  version: Int!
+  graphPartitionKey: ID!
+  graphVersion: Int!
+  state: String!
+  fromWorkId: ID!
+  toWorkId: ID!
+  kind: String!
+  provenanceRef: ID!
+  policyRef: ID!
+  policyVersion: Int!
+  authorityEvidenceRef: ID!
+  establishedAt: String!
+  active: Boolean!
+  projectionCursor: Int!
+}
+
+type WorkSubjectLink {
+  id: ID!
+  version: Int!
+  state: String!
+  definition: SubjectLinkDefinition!
+  projectionCursor: Int!
+}
+
+type ResponsibilityAssignment {
+  id: ID!
+  version: Int!
+  state: String!
+  workId: ID!
+  responsibilityScope: String!
+  currentCommitmentId: ID!
+  projectionCursor: Int!
+}
+
+type WorkSurfaceClaim {
+  id: ID!
+  version: Int!
+  state: String!
+  workId: ID!
+  currentCommitmentId: ID!
+  surface: SurfaceReference!
+  collisionScope: CollisionScopeReference!
+  leaseRef: ID!
+  leaseExpiresAt: String!
+  waitingCount: Int!
+  projectionCursor: Int!
+}
+
+type ConsistencyReceipt {
+  mode: String!
+  queryMayLag: Boolean!
+  ssePath: String!
+}

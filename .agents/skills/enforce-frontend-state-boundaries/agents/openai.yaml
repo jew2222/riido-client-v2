@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend State Boundaries"
+  short_description: "아키텍처와 무관한 프론트엔드 상태 소유권 규칙"
+  default_prompt: "Use $enforce-frontend-state-boundaries to design or review this frontend state change without coupling it to the current folder structure."

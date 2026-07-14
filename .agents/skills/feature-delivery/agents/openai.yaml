@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Delivery"
+  short_description: "Riido Client v2 기능 개발과 검증 workflow"
+  default_prompt: "Use $feature-delivery to deliver this Riido Client v2 feature from scope definition through verification."
