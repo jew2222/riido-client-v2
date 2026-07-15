@@ -1,0 +1,6 @@
+{
+  "mcpServers": {
+    "Riido": { "type": "http", "url": "https://mcp.api.riido.io/mcp" },
+    "playwright": { "command": "npx", "args": ["@playwright/mcp@latest"] }
+  }
+}
