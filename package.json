@@ -10,12 +10,15 @@
   "scripts": {
     "architecture:check": "node scripts/check-architecture.mjs",
     "build": "react-router build",
-    "check": "pnpm architecture:check && pnpm test && pnpm typecheck && pnpm build",
+    "check": "pnpm architecture:check && pnpm lint && pnpm test && pnpm typecheck && pnpm build",
     "codegen": "graphql-codegen --config codegen.ts",
     "dev": "react-router dev",
     "start": "sirv build/client --single --host 0.0.0.0 --port 3000",
     "test": "vitest run",
-    "typecheck": "react-router typegen && tsc"
+    "typecheck": "react-router typegen && tsc",
+    "lint": "eslint .",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.9",
@@ -48,6 +51,7 @@
     "zustand": "^5.0.14"
   },
   "devDependencies": {
+    "@eslint/js": "^10.0.1",
     "@graphql-codegen/cli": "^7.2.0",
     "@graphql-codegen/client-preset": "^6.1.0",
     "@graphql-typed-document-node/core": "^3.2.0",
@@ -61,10 +65,18 @@
     "@types/node": "^22",
     "@types/react": "^19.2.14",
     "@types/react-dom": "^19.2.3",
+    "eslint": "^10.7.0",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "eslint-plugin-unused-imports": "^4.4.1",
+    "globals": "^17.7.0",
     "jsdom": "^29.1.1",
     "msw": "^2.15.0",
+    "prettier": "^3.9.5",
+    "prettier-plugin-tailwindcss": "^0.8.0",
     "tailwindcss": "^4.2.2",
     "typescript": "^5.9.3",
+    "typescript-eslint": "^8.64.0",
     "vite": "^8.0.3",
     "vitest": "^4.1.10"
   }

@@ -1,0 +1,8 @@
+build
+dist
+node_modules
+pnpm-lock.yaml
+coverage
+playwright-report
+app/shared/api/graphql/generated
+.react-router
