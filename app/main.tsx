@@ -3,6 +3,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { router } from './router';
+import '~/shared/i18n';
 import './app.css';
 
 const rootElement = document.getElementById('root');

@@ -11,7 +11,7 @@ describe('invalidateAfterWorkStatusChange', () => {
     const changedWorkId = 'work-1';
 
     queryClient.setQueryData(
-      workKeys.list(workspaceId, { status: 'in-progress' }),
+      workKeys.list(workspaceId, { status: 'inProgress' }),
       [],
     );
     queryClient.setQueryData(
@@ -33,7 +33,7 @@ describe('invalidateAfterWorkStatusChange', () => {
 
     expect(
       queryClient.getQueryState(
-        workKeys.list(workspaceId, { status: 'in-progress' }),
+        workKeys.list(workspaceId, { status: 'inProgress' }),
       )?.isInvalidated,
     ).toBe(true);
     expect(

@@ -1,0 +1,11 @@
+{
+  "status": {
+    "ready": "Ready",
+    "inProgress": "In progress",
+    "completed": "Completed",
+    "cancelled": "Cancelled"
+  },
+  "list": {
+    "empty": "No work items yet."
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": {
+    "ready": "준비",
+    "inProgress": "진행 중",
+    "completed": "완료",
+    "cancelled": "취소"
+  },
+  "list": {
+    "empty": "아직 등록된 일이 없습니다."
+  }
+}

@@ -1,0 +1,15 @@
+{
+  "app": {
+    "title": "Riido",
+    "tagline": "Clarity in work, speed in execution",
+    "description": "We grow product features on Domain Modules and Query/Command vertical slices."
+  },
+  "actions": {
+    "create": "Create",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete"
+  },
+  "notFound": "The requested page could not be found.",
+  "errorTitle": "Something went wrong"
+}

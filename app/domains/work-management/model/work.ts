@@ -1,6 +1,6 @@
 export const workStatuses = [
   'ready',
-  'in-progress',
+  'inProgress',
   'completed',
   'cancelled',
 ] as const;

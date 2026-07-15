@@ -5,6 +5,8 @@ import {
   Outlet,
 } from '@tanstack/react-router';
 
+import { useTranslation } from 'react-i18next';
+
 import { HomePage } from '~/pages/home';
 import { AppProviders } from '~/providers/app-providers';
 
@@ -20,9 +22,11 @@ function RootLayout() {
 }
 
 function RootErrorFallback({ error }: { error: Error }) {
+  const { t } = useTranslation('common');
+
   return (
     <main className="container mx-auto p-4 pt-16">
-      <h1>오류가 발생했습니다</h1>
+      <h1>{t('errorTitle')}</h1>
       <p>{error.message}</p>
       {import.meta.env.DEV && error.stack ? (
         <pre className="w-full overflow-x-auto p-4">
@@ -34,10 +38,12 @@ function RootErrorFallback({ error }: { error: Error }) {
 }
 
 function NotFound() {
+  const { t } = useTranslation('common');
+
   return (
     <main className="container mx-auto p-4 pt-16">
       <h1>404</h1>
-      <p>요청한 페이지를 찾을 수 없습니다.</p>
+      <p>{t('notFound')}</p>
     </main>
   );
 }

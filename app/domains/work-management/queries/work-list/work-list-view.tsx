@@ -1,13 +1,13 @@
+import { useTranslation } from 'react-i18next';
+
 import type { WorkListItem } from '../../model/work';
 import { WorkStatusBadge } from '../../ui/work-status-badge';
 
 export function WorkListView({ items }: { items: readonly WorkListItem[] }) {
+  const { t } = useTranslation('work');
+
   if (items.length === 0) {
-    return (
-      <p className="text-muted-foreground text-sm">
-        아직 등록된 일이 없습니다.
-      </p>
-    );
+    return <p className="text-muted-foreground text-sm">{t('list.empty')}</p>;
   }
 
   return (

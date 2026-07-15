@@ -4,21 +4,21 @@ import { normalizeWorkListFilters, workKeys } from './query-keys';
 
 describe('workKeys', () => {
   it('keeps list invalidation above individual filter keys', () => {
-    expect(workKeys.list('workspace-1', { status: 'in-progress' })).toEqual([
+    expect(workKeys.list('workspace-1', { status: 'inProgress' })).toEqual([
       'work-management',
       'workspace',
       'workspace-1',
       'list',
       {
         search: undefined,
-        status: 'in-progress',
+        status: 'inProgress',
         assigneeId: undefined,
         sort: 'updated-at-desc',
       },
     ]);
 
     expect(workKeys.lists('workspace-1')).toEqual(
-      workKeys.list('workspace-1', { status: 'in-progress' }).slice(0, 4),
+      workKeys.list('workspace-1', { status: 'inProgress' }).slice(0, 4),
     );
   });
 
