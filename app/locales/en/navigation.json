@@ -1,0 +1,17 @@
+{
+  "label": "Primary navigation",
+  "team": {
+    "empty": "You are not part of any team yet."
+  },
+  "section": {
+    "taskManagement": "Task management",
+    "sprints": "Sprints",
+    "meetings": "Meetings",
+    "savedViews": "Saved views"
+  },
+  "item": {
+    "intake": "Intake",
+    "backlog": "Backlog",
+    "taskList": "Tasks"
+  }
+}

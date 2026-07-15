@@ -1,0 +1,17 @@
+{
+  "label": "주요 탐색",
+  "team": {
+    "empty": "참여 중인 팀이 없습니다."
+  },
+  "section": {
+    "taskManagement": "작업 관리",
+    "sprints": "스프린트",
+    "meetings": "미팅",
+    "savedViews": "저장된 보기"
+  },
+  "item": {
+    "intake": "대기",
+    "backlog": "백로그",
+    "taskList": "작업"
+  }
+}

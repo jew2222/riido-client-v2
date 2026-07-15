@@ -7,6 +7,7 @@ import {
 import { useTranslation } from 'react-i18next';
 
 import { HomePage } from '~/pages/home';
+import { WorkspaceHomePage } from '~/pages/workspace-home';
 import { AppProviders } from '~/providers/app-providers';
 
 // Route는 얇은 URL Adapter로 유지한다: URL·params·search 검증과 Page 선택만 담당.
@@ -59,7 +60,18 @@ const homeRoute = createRoute({
   component: HomePage,
 });
 
-const routeTree = rootRoute.addChildren([homeRoute]);
+const workspaceHomeRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: '/workspaces/$workspaceId',
+  component: WorkspaceHomeRoute,
+});
+
+function WorkspaceHomeRoute() {
+  const { workspaceId } = workspaceHomeRoute.useParams();
+  return <WorkspaceHomePage workspaceId={workspaceId} />;
+}
+
+const routeTree = rootRoute.addChildren([homeRoute, workspaceHomeRoute]);
 
 export const router = createRouter({
   routeTree,

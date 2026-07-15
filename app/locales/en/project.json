@@ -1,0 +1,13 @@
+{
+  "list": {
+    "empty": "No projects yet."
+  },
+  "nav": {
+    "title": "Projects"
+  },
+  "create": {
+    "nameLabel": "Project name",
+    "placeholder": "New project name",
+    "pending": "Creating…"
+  }
+}

@@ -4,9 +4,11 @@ import { initReactI18next } from 'react-i18next';
 
 import commonEn from '~/locales/en/common.json';
 import errorEn from '~/locales/en/error.json';
+import navigationEn from '~/locales/en/navigation.json';
 import workEn from '~/locales/en/work.json';
 import commonKo from '~/locales/ko/common.json';
 import errorKo from '~/locales/ko/error.json';
+import navigationKo from '~/locales/ko/navigation.json';
 import workKo from '~/locales/ko/work.json';
 import { FALLBACK_LOCALE, SUPPORTED_LOCALES } from '~/shared/i18n';
 
@@ -19,12 +21,22 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {
-      ko: { common: commonKo, error: errorKo, work: workKo },
-      en: { common: commonEn, error: errorEn, work: workEn },
+      ko: {
+        common: commonKo,
+        error: errorKo,
+        work: workKo,
+        navigation: navigationKo,
+      },
+      en: {
+        common: commonEn,
+        error: errorEn,
+        work: workEn,
+        navigation: navigationEn,
+      },
     },
     fallbackLng: FALLBACK_LOCALE,
     supportedLngs: [...SUPPORTED_LOCALES],
-    ns: ['common', 'error', 'work'],
+    ns: ['common', 'error', 'work', 'navigation'],
     defaultNS: 'common',
     interpolation: { escapeValue: false },
     detection: { order: ['querystring', 'localStorage', 'navigator'] },
