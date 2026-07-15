@@ -10,7 +10,7 @@
   "scripts": {
     "architecture:check": "node scripts/check-architecture.mjs",
     "build": "vite build",
-    "check": "pnpm architecture:check && pnpm lint && pnpm test && pnpm typecheck && pnpm build",
+    "check": "pnpm architecture:check && pnpm i18n:check && pnpm lint && pnpm test && pnpm typecheck && pnpm build",
     "codegen": "graphql-codegen --config codegen.ts",
     "dev": "vite",
     "start": "sirv dist --single --host 0.0.0.0 --port 3000",
@@ -18,7 +18,8 @@
     "typecheck": "tsc",
     "lint": "eslint .",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "i18n:check": "node scripts/check-i18n-keys.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.9",

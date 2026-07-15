@@ -31,3 +31,10 @@ void i18n
   });
 
 export default i18n;
+
+// html lang을 현재 locale에 맞춰 갱신 (접근성·SEO·번역기 힌트)
+i18n.on('languageChanged', (lng) => {
+  if (typeof document !== 'undefined') {
+    document.documentElement.lang = lng;
+  }
+});
