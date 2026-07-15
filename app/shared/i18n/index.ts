@@ -1,2 +1,2 @@
-export { FALLBACK_LOCALE, SUPPORTED_LOCALES, type AppLocale } from './config';
+export { type AppLocale,FALLBACK_LOCALE, SUPPORTED_LOCALES } from './config';
 export { getLabel } from './labels';

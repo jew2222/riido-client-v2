@@ -2,16 +2,16 @@ import { useEffect } from 'react';
 
 import {
   readAppShellPreferences,
-  subscribeAppShellPreferences,
-  writeAppShellPreferences,
   type StoredAppShellPreferences,
+  subscribeAppShellPreferences,
   type WorkspacePersistenceScope,
+  writeAppShellPreferences,
 } from '~/shared/persistence';
 import {
+  type AppShellUiPreferences,
   defaultAppShellUiPreferences,
   selectAppShellUiPreferences,
   useAppShellUiStore,
-  type AppShellUiPreferences,
 } from '~/shared/ui-state/app-shell';
 
 function toUiPreferences(

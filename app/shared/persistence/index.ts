@@ -1,10 +1,10 @@
 export {
   clearAppShellPreferences,
   readAppShellPreferences,
-  subscribeAppShellPreferences,
-  writeAppShellPreferences,
   type StoredAppShellDensity,
   type StoredAppShellPreferences,
+  subscribeAppShellPreferences,
+  writeAppShellPreferences,
 } from './app-shell-preferences-storage';
 export {
   createWorkspacePersistenceKey,

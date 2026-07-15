@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import prettier from 'eslint-config-prettier';
 import reactHooks from 'eslint-plugin-react-hooks';
+import simpleImportSort from 'eslint-plugin-simple-import-sort';
 import unusedImports from 'eslint-plugin-unused-imports';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -26,8 +27,14 @@ export default tseslint.config(
     plugins: {
       'react-hooks': reactHooks,
       'unused-imports': unusedImports,
+      'simple-import-sort': simpleImportSort,
     },
     rules: {
+      // 파일 상한: AI가 컨텍스트 안에서 파일 전체를 이해·수정할 수 있는 크기
+      'max-lines': ['warn', { max: 400, skipBlankLines: true, skipComments: true }],
+      // import 정렬(autofix): diff 노이즈·병렬 작업 충돌 감소
+      'simple-import-sort/imports': 'warn',
+      'simple-import-sort/exports': 'warn',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
       '@typescript-eslint/no-explicit-any': 'warn',

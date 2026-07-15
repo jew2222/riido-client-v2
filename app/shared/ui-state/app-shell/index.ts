@@ -1,9 +1,9 @@
 export {
+  type AppShellDensity,
+  type AppShellUiPreferences,
   appShellUiSelectors,
+  type AppShellUiState,
   defaultAppShellUiPreferences,
   selectAppShellUiPreferences,
   useAppShellUiStore,
-  type AppShellDensity,
-  type AppShellUiPreferences,
-  type AppShellUiState,
 } from './app-shell-store';

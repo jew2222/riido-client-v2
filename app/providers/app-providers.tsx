@@ -1,5 +1,6 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { useState, type PropsWithChildren } from 'react';
+import { type PropsWithChildren,useState } from 'react';
+
 import type { WorkspacePersistenceScope } from '~/shared/persistence';
 
 import { AppShellPreferencesSync } from './app-shell-preferences-sync';
