@@ -3,8 +3,10 @@ import LanguageDetector from 'i18next-browser-languagedetector';
 import { initReactI18next } from 'react-i18next';
 
 import commonEn from '~/locales/en/common.json';
+import errorEn from '~/locales/en/error.json';
 import workEn from '~/locales/en/work.json';
 import commonKo from '~/locales/ko/common.json';
+import errorKo from '~/locales/ko/error.json';
 import workKo from '~/locales/ko/work.json';
 import { FALLBACK_LOCALE, SUPPORTED_LOCALES } from '~/shared/i18n';
 
@@ -17,12 +19,12 @@ void i18n
   .use(initReactI18next)
   .init({
     resources: {
-      ko: { common: commonKo, work: workKo },
-      en: { common: commonEn, work: workEn },
+      ko: { common: commonKo, error: errorKo, work: workKo },
+      en: { common: commonEn, error: errorEn, work: workEn },
     },
     fallbackLng: FALLBACK_LOCALE,
     supportedLngs: [...SUPPORTED_LOCALES],
-    ns: ['common', 'work'],
+    ns: ['common', 'error', 'work'],
     defaultNS: 'common',
     interpolation: { escapeValue: false },
     detection: { order: ['querystring', 'localStorage', 'navigator'] },

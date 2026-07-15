@@ -1,0 +1,8 @@
+{
+  "AUTH_UNAUTHORIZED": "Sign in required.",
+  "AUTH_FORBIDDEN": "You do not have permission.",
+  "NOT_FOUND": "The requested resource was not found.",
+  "VALIDATION_FAILED": "Please check your input.",
+  "NETWORK_ERROR": "Please check your network connection.",
+  "UNKNOWN_ERROR": "An unknown error occurred."
+}
