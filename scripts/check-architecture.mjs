@@ -83,7 +83,7 @@ function validateImport(importer, specifier) {
     );
   }
 
-  if (sourceLayer === 'routes') {
+  if (sourceLayer === 'routes' || sourceLayer === 'router.tsx') {
     if (['domains', 'workflows'].includes(destinationLayer)) {
       violations.push(
         describeViolation(
@@ -106,6 +106,16 @@ function validateImport(importer, specifier) {
   }
 
   if (['pages', 'workflows'].includes(sourceLayer)) {
+    if (destinationLayer === 'widgets' && destination.length > 2) {
+      violations.push(
+        describeViolation(
+          importer,
+          specifier,
+          'widget의 index.ts Public API를 통해 import해야 합니다.',
+        ),
+      );
+    }
+
     if (destinationLayer === 'domains' && destination.length > 2) {
       violations.push(
         describeViolation(
@@ -132,7 +142,7 @@ function validateImport(importer, specifier) {
     const destinationContext = destination[1];
 
     if (
-      ['pages', 'routes', 'workflows', 'providers'].includes(destinationLayer)
+      ['pages', 'routes', 'workflows', 'providers', 'widgets'].includes(destinationLayer)
     ) {
       violations.push(
         describeViolation(
@@ -156,6 +166,45 @@ function validateImport(importer, specifier) {
         ),
       );
     }
+  }
+
+  if (sourceLayer === 'widgets') {
+    if (
+      ['pages', 'routes', 'providers', 'workflows'].includes(destinationLayer)
+    ) {
+      violations.push(
+        describeViolation(
+          importer,
+          specifier,
+          'widget은 상위 조합 레이어에 의존할 수 없습니다.',
+        ),
+      );
+    }
+
+    if (destinationLayer === 'domains' && destination.length > 2) {
+      violations.push(
+        describeViolation(
+          importer,
+          specifier,
+          'widget은 도메인의 index.ts Public API로만 접근해야 합니다.',
+        ),
+      );
+    }
+  }
+
+  if (
+    sourceLayer === 'domains' &&
+    source[2] === 'widgets' &&
+    destinationLayer === 'domains' &&
+    source[1] !== destination[1]
+  ) {
+    violations.push(
+      describeViolation(
+        importer,
+        specifier,
+        'Context 내부 widget은 자기 Context만 조합합니다 — 복수 Context 조합은 최상위 widgets/ 또는 workflows/로 승격하세요.',
+      ),
+    );
   }
 
   return violations;
