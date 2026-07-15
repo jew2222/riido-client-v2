@@ -153,6 +153,31 @@ GraphQL 또는 REST response
 `pnpm architecture:check`는 inline query key, selector 없는 Store 전체 구독,
 `ui-state`와 `persistence`의 직접 import를 실패시킵니다.
 
+## 네이밍
+
+- 대원칙은 **검색 가능성(grep-ability)**: 축약어·동적 문자열 조합 키·매직 문자열 금지.
+  문자열 리터럴이 두 곳 이상 쓰이면 상수/팩토리로 중앙화합니다 (라우트·이벤트명·error code·i18n key).
+- 심볼: 컴포넌트 `PascalCase` · 훅 `useCamelCase` · 타입 `PascalCase`(`I` 접두어 금지) ·
+  boolean `is`/`has`/`can`/`should` · 핸들러 내부 `handleX`/prop `onX` ·
+  비동기 `fetchX`·`createX`·`updateX`.
+- stable code(enum·status·role·error)는 **camelCase**(`inProgress`) — 값이 한국어·표시 문구가 되면 안 됩니다.
+- 복합 조건식에는 이름을 붙입니다: `const canEditWork = isEditor && hasProAccess && isActive;`
+  익명 복합 조건은 AI가 매번 다르게 재작성합니다.
+- i18n key는 `namespace:영역.요소` 형태의 안정 key (`work:status.inProgress`) — 문장을 key로 쓰지 않습니다.
+
+## 주석
+
+- 주석은 **"왜"만** 남깁니다. 코드를 반복하는 주석·주인/이슈 없는 죽은 TODO 금지.
+- 제약·우회 사유·이슈 번호를 남깁니다. AI는 주석을 사실로 신뢰하므로 **낡은 주석은 해가 됩니다** —
+  코드를 바꿀 때 관련 주석이 여전히 참인지 함께 검증하고, 아니면 고치거나 지웁니다.
+- Public API(barrel export)에는 JSDoc, 특히 **"하지 말 것"(anti-usage)** 을 명시합니다.
+
+## 커밋
+
+- **Conventional Commits**: `type(scope): 요약` — 본문에 "왜", 푸터에 이슈 번호. 한국어 요약 허용.
+- 커밋 author는 반드시 사람의 git identity여야 하며, AI co-author/트레일러를 넣지 않습니다.
+- PR은 ~500줄 이하 권장, 초과 시 분할합니다.
+
 ## 맥락 확인 순서
 
 1. 저장소의 목적과 실행법은 [README](README.md)에서 확인합니다.
