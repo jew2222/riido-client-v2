@@ -5,6 +5,8 @@ export default defineConfig({
     tsconfigPaths: true,
   },
   test: {
-    environment: 'node',
+    environment: 'jsdom',
+    setupFiles: ['./app/test/setup.ts'],
+    include: ['app/**/*.test.{ts,tsx}'],
   },
 });
