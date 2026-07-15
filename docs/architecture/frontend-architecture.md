@@ -12,7 +12,7 @@ Riido Client v2는 **Domain Module + Query/Command 기반 Vertical Slice**를 �
 
 ```text
 URL 요청
-  -> routes: URL, params, redirect, loader/action
+  -> router: URL · params · search 검증 (app/router.tsx, TanStack Router)
   -> pages: 화면 조합
   -> domains/<context>: 도메인 Public API
        -> queries/<use-case>: 읽기
@@ -28,7 +28,7 @@ URL 요청
   함께 변경되므로 탐색과 삭제가 쉽다.
 - Query와 Command를 분리하면 서버 데이터의 읽기와 변경, optimistic update,
   invalidation 책임이 섞이지 않는다.
-- Route를 얇게 유지해 React Router의 URL 책임과 제품 로직을 분리할 수 있다.
+- Route를 얇게 유지해 Router(TanStack Router)의 URL 책임과 제품 로직을 분리할 수 있다.
 - 처음부터 Clean Architecture의 Port/Adapter를 모든 기능에 강제하지 않아 초기 파일 수와
   추상화 비용을 낮춘다. 복잡한 규칙이 생긴 Slice만 Value Object, Policy, Mapper로 승격한다.
 
@@ -97,11 +97,12 @@ Command Slice는 제품의 원본 상태를 바꾸는 유스케이스다. 생성
 
 ```text
 app/
-├── root.tsx
-├── routes.ts
-├── routes/                         # 얇은 React Router Adapter
+├── main.tsx                        # 진입점 — i18n·css·router 배선
+├── router.tsx                      # 얇은 URL Adapter (TanStack Router, 코드 기반)
 ├── pages/                          # 화면 Layout과 Slice 조합
+├── widgets/                        # 복수 Context를 조합하는 재사용 UI 블록
 ├── providers/                      # 앱 전역 Provider 조합
+│   ├── i18n.ts                     # locale namespace 조합 배선
 │   └── *-sync.tsx                  # UI state와 persistence 조합 경계
 ├── domains/
 │   └── work-management/            # Bounded Context
@@ -117,12 +118,17 @@ app/
 │       │       ├── change-work-status-button.tsx
 │       │       └── index.ts
 │       ├── model/                  # 둘 이상의 Slice가 공유하는 규칙만
-│       ├── ui/                     # Context 공용 표현 컴포넌트만
+│       ├── ui/                     # Context 공용 표현 컴포넌트만 (fetch 없음)
+│       ├── widgets/                # 자기 Context의 Query+Command 조합 블록
 │       ├── ui-state/               # Context의 공유 UI 상태(Zustand)
 │       └── index.ts                # Context Public API
-├── workflows/                      # 둘 이상의 Context를 가로지르는 흐름
+├── workflows/                      # 둘 이상의 Context를 가로지르는 로직 흐름
+├── locales/                        # {locale}/{namespace}.json — Context 단위 namespace
+├── test/                           # Vitest 전역 setup + MSW
 └── shared/
     ├── api/graphql/                # GraphQL client와 generated 기반
+    ├── config/                     # 환경 분기 단일 지점(env.ts)
+    ├── i18n/                       # 공통 상수 + stable code→label resolver
     ├── ui-state/                   # 앱 공용 UI 상태, persistence 의존 금지
     ├── persistence/                # versioned storage Adapter, Zustand 의존 금지
     ├── ui/                         # 비즈니스 지식이 없는 UI primitive
@@ -162,7 +168,7 @@ Page는 화면 Layout과 여러 Slice의 조합을 담당한다. 도메인 규�
 ### 의존성 방향
 
 ```text
-routes -> pages -> workflows/domain Public API -> domain internals -> shared
+router -> pages -> widgets/workflows/domain Public API -> domain internals -> shared
 ```
 
 - `shared`는 `domains`, `pages`, `routes`, `workflows`를 import하지 않는다.
@@ -324,11 +330,10 @@ Workspace UI 상태도 전환 시 함께 reset한다. 로그아웃 시 `provider
 
 ### SPA 운영 규칙
 
-- `react-router.config.ts`의 `ssr: false`를 유지한다.
-- 빌드 결과는 `build/client`의 정적 자산이며 배포 서버는 모든 앱 경로를 `index.html`로
-  fallback해야 한다.
-- SPA 모드도 빌드 중 root route를 한 번 렌더링하므로 `window`, `localStorage` 같은 browser
-  API는 module scope나 최초 render에서 접근하지 않고 Effect 또는 명시적 guard 안에서 쓴다.
+- Vite SPA로 빌드한다(런타임 SSR 없음). 빌드 결과는 `dist`의 정적 자산이며 배포 서버는
+  모든 앱 경로를 `index.html`로 fallback해야 한다.
+- `window`, `localStorage` 같은 browser API는 module scope나 최초 render에서 직접
+  접근하지 않고 Effect 또는 명시적 guard 안에서 쓴다 (테스트·프리렌더 안전성).
 - Route의 서버 데이터 cache를 만들지 않고 GraphQL/REST 요청은 mapper를 거쳐 React Query가
   소유한다.
 
@@ -345,6 +350,67 @@ version migration, 세션 reset과 자동 경계 검사가 적용돼 있다. 실
 3. `change-work-status` Command에 필요한 경우 optimistic update와 rollback을 추가한다.
 4. 두 번째 Bounded Context가 생길 때 Public API와 Workflow 경계를 다시 검증한다.
 
+## 팀 baseline 추가 결정 (2026-07-15)
+
+두 POC(riido-client-v2 · riido-2.0-poc) 비교 후 이 저장소 구조를 baseline으로 확정하며
+합의한 추가 규칙이다. 결정 배경은 [ADR 0002](../adr/0002-team-baseline-additions.md) 참고.
+
+### Router — TanStack Router
+
+type-safe route와 search params(`validateSearch`) 강도를 이유로 TanStack Router(코드 기반)를
+사용한다. `app/router.tsx`가 기존 routes 레이어의 역할(얇은 URL Adapter)을 그대로 담당한다.
+필터·탭·정렬을 URL이 소유하는 규칙이 많은 제품 특성상, search params 스키마 검증을
+라우트 정의에 붙여 수동 정규화 코드를 줄인다.
+
+### Widget — 데이터를 소유한 조합 블록
+
+기존 UI 배치 4분류(shared/ui · context ui · slice UI · pages)에 한 칸을 추가한다.
+
+> **widget = 데이터를 소유(fetch 가능)한 조합 UI로, 둘 이상의 Page가 재사용하는 것.**
+
+- 위치는 두 칸: 단일 Context 조합은 `domains/<context>/widgets/`,
+  복수 Context 조합은 최상위 `widgets/`. 폴더 위치가 "어느 도메인까지 아는가"를 드러낸다.
+- **선제 생성 금지**: 처음엔 Page에서 조합하고, 두 번째 Page가 같은 조합을 필요로 하는
+  순간에만 widget으로 승격한다 ("빈 구조를 미리 만들지 않는다"와 동일 원칙).
+- 최상위 widget은 각 Context의 `index.ts` Public API로만 접근한다.
+  Context 내부 widget은 자기 Context만 조합한다. (`pnpm architecture:check`가 강제)
+
+### 수정 폼(읽기+쓰기 화면) 규칙
+
+- 초기값은 Query가 소유한다 (`queries/<use-case>` → defaultValues로 전달).
+- 폼 UI·입력 검증·제출·pending/실패 표현은 Command가 소유한다 (`commands/<use-case>`).
+- 타이핑 중인 값은 React state다 — 제출 전까지 서버 원본이 바뀌지 않으므로
+  Query도 Command도 아니다.
+- Query와 Command의 조합은 Page가 담당한다.
+
+### Read model 승격 기준
+
+Vertical Slice는 응집을 위해 중복을 허용하지만, 같은 read model·mapper가
+**둘 이상의 Slice에서 반복되면** Context의 `model/`로 승격한다.
+(Command 규칙 중복 시 Policy 승격 기준과 대칭.)
+
+### stable code 표기
+
+enum·status·role·error 등 stable code는 **camelCase**로 통일한다
+(예: `inProgress`, ~~`in-progress`~~). i18n key(`status.inProgress`)와 1:1 매핑되며,
+값 자체가 한국어·표시 문구가 되면 안 된다. 서버 계약 확정 시 같은 표기로 정렬한다.
+
+### i18n 경계
+
+- 분기·필터·권한 판단은 stable code로, 화면 문구는 `t()`/label resolver로만 그린다.
+  서버 `message`는 계약이 아니다 — 기능 분기는 `code`로 한다.
+- namespace는 Bounded Context 단위(`common` · `work` …), `common` 남용 금지.
+- namespace(JSON) 조합 배선은 `providers/i18n.ts`가 소유한다 — shared는 도메인
+  라벨을 알 수 없다 (architecture:check가 강제).
+- 사용자 생성 콘텐츠(직접 지은 이름 등)는 번역하지 않고 원문을 보존한다.
+
+### Bounded Context 후보 (잠정)
+
+5~~6개 Context를 예상하며, **경계와 이름은 서버 유비쿼터스 언어와 정렬 후 확정한다**
+(예: 인증 영역은 서버가 Authentication/Authorization 용어를 쓸 가능성이 있어 미정).
+2~~3개로 시작해 workflow(교차 조합)가 반복되는 쌍은 합치고, 비대해진 Context는 쪼갠다.
+두 번째 Context가 생길 때 Public API와 Workflow 경계를 재검증한다는 기존 원칙을 유지한다.
+
 ## 참고 자료
 
 - [Eric Evans, Domain-Driven Design Reference](https://www.domainlanguage.com/ddd/reference/)
@@ -354,10 +420,9 @@ version migration, 세션 reset과 자동 경계 검사가 적용돼 있다. 실
 - [Feature-Sliced Design: Slices and Segments](https://feature-sliced.design/docs/reference/slices-segments)
 - [Alistair Cockburn, Hexagonal Architecture](https://alistair.cockburn.us/hexagonal-architecture)
 - [Robert C. Martin, Clean Architecture](https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html)
-- [React Router, Route Module](https://reactrouter.com/start/framework/route-module)
-- [React Router, Single Page App](https://reactrouter.com/how-to/spa)
-- [React Router, Rendering Strategies](https://reactrouter.com/start/framework/rendering)
-- [React Router, State Management](https://reactrouter.com/explanation/state-management)
+- [TanStack Router](https://tanstack.com/router/latest)
+- [TanStack Router, Type Safety](https://tanstack.com/router/latest/docs/framework/react/guide/type-safety)
+- [TanStack Router, Search Params](https://tanstack.com/router/latest/docs/framework/react/guide/search-params)
 - [TanStack Query, Query Options](https://tanstack.com/query/latest/docs/framework/react/guides/query-options)
 - [TanStack Query, Query Keys](https://tanstack.com/query/latest/docs/framework/react/guides/query-keys)
 - [TanStack Query, Query Invalidation](https://tanstack.com/query/latest/docs/framework/react/guides/query-invalidation)

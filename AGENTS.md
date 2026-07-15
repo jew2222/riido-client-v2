@@ -9,7 +9,8 @@ Updated: 2026-07-14
 
 - 상위 경계는 Bounded Context 기준의 `domains/<context>`로 나눕니다.
 - Context 내부 유스케이스는 읽기 `queries/<use-case>`, 변경 `commands/<use-case>`로 나눕니다.
-- `routes`는 URL Adapter, `pages`는 화면 조합, `workflows`는 복수 Context 조합입니다.
+- `app/router.tsx`(TanStack Router)는 얇은 URL Adapter, `pages`는 화면 조합, `workflows`는 복수 Context를 가로지르는 로직 조합입니다.
+- widget은 "데이터를 소유한 조합 UI로 둘 이상의 Page가 재사용하는 것" — 단일 Context 조합은 `domains/<context>/widgets/`, 복수 Context 조합은 최상위 `widgets/`. 두 번째 사용처가 생길 때만 승격합니다.
 - Context 밖에서는 해당 Context의 `index.ts` Public API만 import합니다.
 - 범용 UI는 `shared/ui`, Context 공용 표현 UI는 `domains/<context>/ui`에 둡니다.
 - mapper, model, policy, test 폴더는 필요할 때만 만들고 빈 구조를 미리 만들지 않습니다.
@@ -20,7 +21,7 @@ Updated: 2026-07-14
 ## 기본 역할
 
 ```text
-React Router = URL과 화면 흐름
+Router(TanStack) = URL과 화면 흐름
 React Query  = 서버 데이터
 Zustand      = 멀리 떨어진 UI 상태
 React state  = 가까운 UI 상태
@@ -53,7 +54,7 @@ GraphQL 또는 REST response
 
 - mapper가 반환한 프론트 모델을 서버 상태의 단일 원천으로 관리합니다.
 - 로딩, 오류, 재요청, 캐시, invalidation, optimistic update를 담당합니다.
-- 같은 서버 데이터를 React Router loader, Zustand, React state에 별도 복제하지 않습니다.
+- 같은 서버 데이터를 Router loader, Zustand, React state에 별도 복제하지 않습니다.
 - query key, query function, mapper는 해당 도메인 query와 가까운 위치에 둡니다.
 - Context마다 `query-keys.ts`의 key factory를 사용하고 component나 Slice에 배열 literal key를 만들지 않습니다.
 - Key는 `context -> workspace -> collection/detail -> params/id` 순서로 좁혀 prefix invalidation이 가능해야 합니다.
@@ -62,15 +63,25 @@ GraphQL 또는 REST response
 - Command 성공 시 변경된 detail과 영향을 받는 collection prefix를 명시적으로 invalidate 또는 update합니다.
 - 서로 다른 Workspace cache를 한 번에 invalidate하려면 제품 요구가 코드에 명시된 경우에만 `context.all` key를 사용합니다.
 
+## 국제화(i18n)
+
+- 분기·필터·권한 판단은 stable code(camelCase, 예: `inProgress`)로, 화면 문구는
+  `t()` 또는 `~/shared/i18n`의 label resolver로만 그립니다. 하드코딩 문구 금지.
+- 서버 `message`는 계약이 아닙니다 — 기능 분기는 `code`로 합니다.
+- namespace는 Bounded Context 단위(`common` · `work` …)이며 `common` 남용을 금지합니다.
+- 새 Context의 namespace 배선은 `providers/i18n.ts`에만 추가합니다 (shared는 도메인 라벨을 모릅니다).
+- 사용자 생성 콘텐츠(직접 지은 이름 등)는 번역하지 않고 원문을 보존합니다.
+
 ## 화면과 UI 상태
 
-### React Router
+### Router (TanStack Router)
 
 - URL, route params, search params, 중첩 화면, 화면 이동을 담당합니다.
-- 이 앱은 `ssr: false`인 SPA이며 런타임 SSR을 사용하지 않습니다.
+- 이 앱은 Vite SPA이며 런타임 SSR을 사용하지 않습니다.
+- search params는 라우트 정의의 `validateSearch`로 스키마 검증합니다 — 화면 코드에서 수동 파싱하지 않습니다.
 - 서버 데이터 cache를 별도로 소유하지 않습니다.
 - 공유하거나 다시 열 수 있어야 하는 필터, 탭, 정렬, 선택 상태는 우선 URL search params로 표현합니다.
-- 서버 데이터는 React Query가 가져오며 Route Module은 URL과 화면 선택에 집중합니다.
+- 서버 데이터는 React Query가 가져오며 `app/router.tsx`는 URL과 Page 선택에 집중합니다.
 
 ### Zustand
 
@@ -117,14 +128,14 @@ GraphQL 또는 REST response
 - 다른 탭의 `storage` event는 Sync Adapter가 Zustand에 반영합니다.
 - 저장 실패, 잘못된 JSON, 지원하지 않는 version은 UI를 중단시키지 않고 기본값으로 폐기합니다.
 - Workspace 전환 시 이전 Store 값을 먼저 reset한 뒤 새 scope의 snapshot만 복원합니다.
-- React Router SPA도 빌드 시 root를 사전 렌더링하므로 browser API는 Effect 또는 `window` guard 안에서만 접근합니다.
+- browser API(`window`, `localStorage`)는 module scope가 아닌 Effect 또는 명시적 guard 안에서만 접근합니다.
 
 ## 상태 위치 결정 순서
 
 새 상태를 추가하기 전에 아래 순서로 판단합니다.
 
 1. 서버가 원본인가? `GraphQL/REST -> mapper -> React Query`를 사용합니다.
-2. URL로 공유하거나 다시 열어야 하는가? React Router params 또는 search params를 사용합니다.
+2. URL로 공유하거나 다시 열어야 하는가? Router params 또는 search params를 사용합니다.
 3. 한 컴포넌트나 가까운 트리에서만 쓰는가? React state를 사용합니다.
 4. 멀리 떨어진 여러 UI 영역이 공유하는가? Zustand를 검토합니다.
 5. 재접속 후에도 남아야 하는가? 위 상태의 persistence로 localStorage를 제한적으로 추가합니다.
@@ -164,7 +175,7 @@ GraphQL 또는 REST response
 
 ## 검증 기준
 
-- 구현 중에는 바뀐 경계와 가까운 단일 테스트, `pnpm architecture:check`, `pnpm typecheck`를 우선 실행합니다.
+- 구현 중에는 바뀐 경계와 가까운 단일 테스트, `pnpm architecture:check`, `pnpm lint`, `pnpm typecheck`를 우선 실행합니다.
 - mapper, policy, 권한, 상태 전이, persistence, optimistic update는 성공과 실패 경로를 테스트합니다.
 - 코드 작업을 완료하기 전에 `pnpm check`를 실행합니다.
 - Critical flow가 생기면 Playwright E2E를 추가하고 해당 흐름을 변경할 때 함께 실행합니다.
