@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
 import {
   readAppShellPreferences,
@@ -6,13 +6,13 @@ import {
   writeAppShellPreferences,
   type StoredAppShellPreferences,
   type WorkspacePersistenceScope,
-} from "~/shared/persistence";
+} from '~/shared/persistence';
 import {
   defaultAppShellUiPreferences,
   selectAppShellUiPreferences,
   useAppShellUiStore,
   type AppShellUiPreferences,
-} from "~/shared/ui-state/app-shell";
+} from '~/shared/ui-state/app-shell';
 
 function toUiPreferences(
   stored: StoredAppShellPreferences | null,
@@ -45,7 +45,9 @@ export function AppShellPreferencesSync({
 
     const storedPreferences = readAppShellPreferences(activeScope);
     if (storedPreferences) {
-      store.getState().applyPreferencesSnapshot(toUiPreferences(storedPreferences));
+      store
+        .getState()
+        .applyPreferencesSnapshot(toUiPreferences(storedPreferences));
     }
 
     const unsubscribeStore = store.subscribe((state, previousState) => {

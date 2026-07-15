@@ -1,9 +1,9 @@
 import {
   createWorkspacePersistenceKey,
   type WorkspacePersistenceScope,
-} from "./storage-scope";
+} from './storage-scope';
 
-export type StoredAppShellDensity = "comfortable" | "compact";
+export type StoredAppShellDensity = 'comfortable' | 'compact';
 
 export interface StoredAppShellPreferences {
   sidebarCollapsed: boolean;
@@ -25,7 +25,7 @@ interface ParsedAppShellPreferences {
   migrated: boolean;
 }
 
-const APP_SHELL_PREFERENCES_RESOURCE = "app-shell-preferences";
+const APP_SHELL_PREFERENCES_RESOURCE = 'app-shell-preferences';
 const APP_SHELL_PREFERENCES_VERSION = 2;
 
 function getStorageKey(scope: WorkspacePersistenceScope): string {
@@ -33,7 +33,7 @@ function getStorageKey(scope: WorkspacePersistenceScope): string {
 }
 
 function getLocalStorage(): Storage | null {
-  if (typeof window === "undefined") return null;
+  if (typeof window === 'undefined') return null;
 
   try {
     return window.localStorage;
@@ -45,12 +45,12 @@ function getLocalStorage(): Storage | null {
 function isStoredAppShellPreferences(
   value: unknown,
 ): value is StoredAppShellPreferences {
-  if (typeof value !== "object" || value === null) return false;
+  if (typeof value !== 'object' || value === null) return false;
 
   const candidate = value as Record<string, unknown>;
   return (
-    typeof candidate.sidebarCollapsed === "boolean" &&
-    (candidate.density === "comfortable" || candidate.density === "compact")
+    typeof candidate.sidebarCollapsed === 'boolean' &&
+    (candidate.density === 'comfortable' || candidate.density === 'compact')
   );
 }
 
@@ -158,7 +158,7 @@ export function subscribeAppShellPreferences(
   scope: WorkspacePersistenceScope,
   listener: (preferences: StoredAppShellPreferences | null) => void,
 ): () => void {
-  if (typeof window === "undefined") return () => undefined;
+  if (typeof window === 'undefined') return () => undefined;
   const storageKey = getStorageKey(scope);
 
   const handleStorage = (event: StorageEvent) => {
@@ -169,11 +169,11 @@ export function subscribeAppShellPreferences(
     const parsed =
       event.newValue === null
         ? null
-        : parseAppShellPreferences(event.newValue)?.value ?? null;
+        : (parseAppShellPreferences(event.newValue)?.value ?? null);
 
     listener(parsed);
   };
 
-  window.addEventListener("storage", handleStorage);
-  return () => window.removeEventListener("storage", handleStorage);
+  window.addEventListener('storage', handleStorage);
+  return () => window.removeEventListener('storage', handleStorage);
 }

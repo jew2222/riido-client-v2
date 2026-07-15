@@ -1,10 +1,10 @@
-import type { Route } from "./+types/home";
-import { HomePage } from "~/pages/home";
+import type { Route } from './+types/home';
+import { HomePage } from '~/pages/home';
 
-export function meta({}: Route.MetaArgs) {
+export function meta(_args: Route.MetaArgs) {
   return [
-    { title: "Riido 2.0" },
-    { name: "description", content: "Riido 2.0 client" },
+    { title: 'Riido 2.0' },
+    { name: 'description', content: 'Riido 2.0 client' },
   ];
 }
 

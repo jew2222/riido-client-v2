@@ -1,10 +1,13 @@
-import { readdir, readFile } from "node:fs/promises";
-import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { readdir, readFile } from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-const projectRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
-const appRoot = path.join(projectRoot, "app");
-const sourceExtensions = new Set([".ts", ".tsx", ".js", ".jsx"]);
+const projectRoot = path.resolve(
+  path.dirname(fileURLToPath(import.meta.url)),
+  '..',
+);
+const appRoot = path.join(projectRoot, 'app');
+const sourceExtensions = new Set(['.ts', '.tsx', '.js', '.jsx']);
 const staticImportPattern =
   /(?:import|export)\s+(?:type\s+)?(?:[^;]*?\s+from\s+)?["']([^"']+)["']/g;
 const bareZustandStoreUsePattern = /\buse[A-Z]\w*Store\s*\(\s*\)/g;
@@ -29,11 +32,11 @@ function appSegments(filePath) {
 }
 
 function resolveInternalImport(importer, specifier) {
-  if (specifier.startsWith("~/")) {
+  if (specifier.startsWith('~/')) {
     return path.join(appRoot, specifier.slice(2));
   }
 
-  if (specifier.startsWith(".")) {
+  if (specifier.startsWith('.')) {
     return path.resolve(path.dirname(importer), specifier);
   }
 
@@ -56,93 +59,92 @@ function validateImport(importer, specifier) {
   const violations = [];
 
   if (
-    sourceLayer === "shared" &&
-    destinationLayer === "shared" &&
-    [source[1], destination[1]].includes("ui-state") &&
-    [source[1], destination[1]].includes("persistence")
+    sourceLayer === 'shared' &&
+    destinationLayer === 'shared' &&
+    [source[1], destination[1]].includes('ui-state') &&
+    [source[1], destination[1]].includes('persistence')
   ) {
     violations.push(
       describeViolation(
         importer,
         specifier,
-        "Zustand UI state와 persistence는 서로 import하지 말고 provider의 sync adapter에서 조합해야 합니다.",
+        'Zustand UI state와 persistence는 서로 import하지 말고 provider의 sync adapter에서 조합해야 합니다.',
       ),
     );
   }
 
-  if (
-    sourceLayer === "shared" &&
-    destinationLayer !== "shared"
-  ) {
+  if (sourceLayer === 'shared' && destinationLayer !== 'shared') {
     violations.push(
       describeViolation(
         importer,
         specifier,
-        "shared는 다른 애플리케이션 레이어를 import할 수 없습니다.",
+        'shared는 다른 애플리케이션 레이어를 import할 수 없습니다.',
       ),
     );
   }
 
-  if (sourceLayer === "routes") {
-    if (["domains", "workflows"].includes(destinationLayer)) {
+  if (sourceLayer === 'routes') {
+    if (['domains', 'workflows'].includes(destinationLayer)) {
       violations.push(
         describeViolation(
           importer,
           specifier,
-          "route는 page를 선택하는 얇은 Adapter여야 합니다.",
+          'route는 page를 선택하는 얇은 Adapter여야 합니다.',
         ),
       );
     }
 
-    if (destinationLayer === "pages" && destination.length > 2) {
+    if (destinationLayer === 'pages' && destination.length > 2) {
       violations.push(
         describeViolation(
           importer,
           specifier,
-          "page의 index.ts Public API를 통해 import해야 합니다.",
-        ),
-      );
-    }
-  }
-
-  if (["pages", "workflows"].includes(sourceLayer)) {
-    if (destinationLayer === "domains" && destination.length > 2) {
-      violations.push(
-        describeViolation(
-          importer,
-          specifier,
-          "도메인의 index.ts Public API를 통해 import해야 합니다.",
-        ),
-      );
-    }
-
-    if (destinationLayer === "routes") {
-      violations.push(
-        describeViolation(
-          importer,
-          specifier,
-          "page와 workflow는 route에 의존할 수 없습니다.",
+          'page의 index.ts Public API를 통해 import해야 합니다.',
         ),
       );
     }
   }
 
-  if (sourceLayer === "domains") {
+  if (['pages', 'workflows'].includes(sourceLayer)) {
+    if (destinationLayer === 'domains' && destination.length > 2) {
+      violations.push(
+        describeViolation(
+          importer,
+          specifier,
+          '도메인의 index.ts Public API를 통해 import해야 합니다.',
+        ),
+      );
+    }
+
+    if (destinationLayer === 'routes') {
+      violations.push(
+        describeViolation(
+          importer,
+          specifier,
+          'page와 workflow는 route에 의존할 수 없습니다.',
+        ),
+      );
+    }
+  }
+
+  if (sourceLayer === 'domains') {
     const sourceContext = source[1];
     const destinationContext = destination[1];
 
-    if (["pages", "routes", "workflows", "providers"].includes(destinationLayer)) {
+    if (
+      ['pages', 'routes', 'workflows', 'providers'].includes(destinationLayer)
+    ) {
       violations.push(
         describeViolation(
           importer,
           specifier,
-          "도메인은 상위 조합 레이어에 의존할 수 없습니다.",
+          '도메인은 상위 조합 레이어에 의존할 수 없습니다.',
         ),
       );
     }
 
     if (
-      destinationLayer === "domains" &&
+      destinationLayer === 'domains' &&
       sourceContext !== destinationContext &&
       destination.length > 2
     ) {
@@ -150,7 +152,7 @@ function validateImport(importer, specifier) {
         describeViolation(
           importer,
           specifier,
-          "다른 Bounded Context는 index.ts Public API로만 접근해야 합니다.",
+          '다른 Bounded Context는 index.ts Public API로만 접근해야 합니다.',
         ),
       );
     }
@@ -163,7 +165,7 @@ const files = await collectSourceFiles(appRoot);
 const violations = [];
 
 for (const file of files) {
-  const source = await readFile(file, "utf8");
+  const source = await readFile(file, 'utf8');
   for (const match of source.matchAll(staticImportPattern)) {
     violations.push(...validateImport(file, match[1]));
   }
@@ -172,8 +174,8 @@ for (const file of files) {
     violations.push(
       describeViolation(
         file,
-        "Zustand store",
-        "컴포넌트에서 Store 전체를 구독하지 말고 명시적인 selector를 전달해야 합니다.",
+        'Zustand store',
+        '컴포넌트에서 Store 전체를 구독하지 말고 명시적인 selector를 전달해야 합니다.',
       ),
     );
   }
@@ -181,29 +183,26 @@ for (const file of files) {
 
   const segments = appSegments(file);
   const getStateAllowed =
-    ["providers", "workflows"].includes(segments[0]) ||
-    file.endsWith(".test.ts") ||
-    file.endsWith(".test.tsx");
+    ['providers', 'workflows'].includes(segments[0]) ||
+    file.endsWith('.test.ts') ||
+    file.endsWith('.test.tsx');
   if (!getStateAllowed && directStoreGetStatePattern.test(source)) {
     violations.push(
       describeViolation(
         file,
-        ".getState()",
-        "getState()는 Provider/Workflow 같은 명시적 orchestration 경계에서만 사용합니다.",
+        '.getState()',
+        'getState()는 Provider/Workflow 같은 명시적 orchestration 경계에서만 사용합니다.',
       ),
     );
   }
   directStoreGetStatePattern.lastIndex = 0;
 
-  if (
-    segments[0] === "domains" &&
-    inlineQueryKeyPattern.test(source)
-  ) {
+  if (segments[0] === 'domains' && inlineQueryKeyPattern.test(source)) {
     violations.push(
       describeViolation(
         file,
-        "inline query key",
-        "queryKey와 mutationKey는 Context의 key factory를 사용해야 합니다.",
+        'inline query key',
+        'queryKey와 mutationKey는 Context의 key factory를 사용해야 합니다.',
       ),
     );
   }
@@ -211,8 +210,8 @@ for (const file of files) {
 }
 
 if (violations.length > 0) {
-  console.error("Architecture boundary violations:\n");
-  console.error(violations.map((violation) => `- ${violation}`).join("\n"));
+  console.error('Architecture boundary violations:\n');
+  console.error(violations.map((violation) => `- ${violation}`).join('\n'));
   process.exitCode = 1;
 } else {
   console.log(`Architecture boundaries passed (${files.length} source files).`);

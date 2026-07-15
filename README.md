@@ -40,13 +40,13 @@ Domain Module + Query/Command 기반 Vertical Slice를 사용합니다.
 
 이 저장소는 상시 기준과 작업별 맥락을 분리합니다.
 
-| 위치 | 역할 |
-| --- | --- |
-| [AGENTS.md](AGENTS.md) | 모든 작업에 항상 적용하는 불변 원칙과 완료 기준 |
-| [CONTEXT.md](CONTEXT.md) | Riido OS의 기준 용어를 찾고 client v2의 경계를 해석하는 entry point |
+| 위치                                                               | 역할                                                                      |
+| ------------------------------------------------------------------ | ------------------------------------------------------------------------- |
+| [AGENTS.md](AGENTS.md)                                             | 모든 작업에 항상 적용하는 불변 원칙과 완료 기준                           |
+| [CONTEXT.md](CONTEXT.md)                                           | Riido OS의 기준 용어를 찾고 client v2의 경계를 해석하는 entry point       |
 | [Feature Delivery skill](.agents/skills/feature-delivery/SKILL.md) | 모호함이나 여러 경계를 포함한 기능의 범위 정의부터 검증까지 orchestration |
-| [Architecture](docs/architecture/frontend-architecture.md) | 코드 구조와 의존성 방향 |
-| [ADR](docs/adr/) | 되돌리기 어려운 기술 결정과 그 근거 |
+| [Architecture](docs/architecture/frontend-architecture.md)         | 코드 구조와 의존성 방향                                                   |
+| [ADR](docs/adr/)                                                   | 되돌리기 어려운 기술 결정과 그 근거                                       |
 
 작고 명확한 수정은 바로 실행합니다. 완료 기준이나 데이터·상태 경계를 먼저
 정해야 하는 기능은 `feature-delivery` workflow를 사용합니다. 작업별 임시 정보는

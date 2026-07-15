@@ -34,12 +34,12 @@ URL 요청
 
 ## 검토한 대안
 
-| 대안 | 강점 | Riido v2에서의 한계 | 판단 |
-| --- | --- | --- | --- |
-| Route-first co-location | 시작이 빠르고 React Router와 자연스럽다 | 도메인 규칙과 API 로직이 화면별로 흩어지기 쉽다 | 작은 화면에만 제한적으로 사용 |
-| Feature-Sliced Design | Layer와 Public API 규칙이 명확하고 UI 조합에 강하다 | Entity와 Bounded Context의 경계가 다르고 `features`가 큰 잡동사니 폴더가 되기 쉽다 | 규칙은 참고하되 전체 taxonomy는 채택하지 않음 |
-| Hexagonal/Clean Architecture | 테스트와 인프라 교체, 복잡한 도메인 격리에 강하다 | 단순한 프론트 유스케이스까지 Port/Repository를 만들면 보일러플레이트가 크다 | 복잡한 Slice에 선택적으로 적용 |
-| Bounded-context monorepo | 팀·앱 단위 경계를 물리적으로 강제한다 | 단일 앱과 초기 팀 규모에서 빌드·패키지 운영 비용이 앞선다 | 복수 앱·팀이 실제로 생긴 뒤 검토 |
+| 대안                         | 강점                                                | Riido v2에서의 한계                                                                | 판단                                          |
+| ---------------------------- | --------------------------------------------------- | ---------------------------------------------------------------------------------- | --------------------------------------------- |
+| Route-first co-location      | 시작이 빠르고 React Router와 자연스럽다             | 도메인 규칙과 API 로직이 화면별로 흩어지기 쉽다                                    | 작은 화면에만 제한적으로 사용                 |
+| Feature-Sliced Design        | Layer와 Public API 규칙이 명확하고 UI 조합에 강하다 | Entity와 Bounded Context의 경계가 다르고 `features`가 큰 잡동사니 폴더가 되기 쉽다 | 규칙은 참고하되 전체 taxonomy는 채택하지 않음 |
+| Hexagonal/Clean Architecture | 테스트와 인프라 교체, 복잡한 도메인 격리에 강하다   | 단순한 프론트 유스케이스까지 Port/Repository를 만들면 보일러플레이트가 크다        | 복잡한 Slice에 선택적으로 적용                |
+| Bounded-context monorepo     | 팀·앱 단위 경계를 물리적으로 강제한다               | 단일 앱과 초기 팀 규모에서 빌드·패키지 운영 비용이 앞선다                          | 복수 앱·팀이 실제로 생긴 뒤 검토              |
 
 ## 결정을 만든 판단
 
@@ -198,14 +198,14 @@ workKeys.all
 workKeys.all;
 // ["work-management"]
 
-workKeys.lists("workspace-1");
+workKeys.lists('workspace-1');
 // ["work-management", "workspace", "workspace-1", "list"]
 
-workKeys.list("workspace-1", { status: "in-progress" });
+workKeys.list('workspace-1', { status: 'in-progress' });
 // [...lists, { search: undefined, status: "in-progress",
 //              assigneeId: undefined, sort: "updated-at-desc" }]
 
-workKeys.detail("workspace-1", "work-1");
+workKeys.detail('workspace-1', 'work-1');
 // ["work-management", "workspace", "workspace-1", "detail", "work-1"]
 ```
 
@@ -247,13 +247,13 @@ Zustand      <-> 공유 UI            멀리 떨어진 컴포넌트의 런타임
 다시 시작될 때 복원할 최소 필드만 저장한다. 두 모듈은 서로 import하지 않고
 `providers/*-sync.tsx`가 명시적으로 mapping한다.
 
-| 상태 | 소유 위치 | persistence |
-| --- | --- | --- |
-| Work 목록·상세·권한 | React Query | 금지. 서버가 원본 |
-| 필터·정렬·탭 | React Router search params | URL 자체가 복원 수단 |
-| 입력 중인 제목·Dialog 열림 | React state | 기본적으로 없음 |
+| 상태                                 | 소유 위치                   | persistence                   |
+| ------------------------------------ | --------------------------- | ----------------------------- |
+| Work 목록·상세·권한                  | React Query                 | 금지. 서버가 원본             |
+| 필터·정렬·탭                         | React Router search params  | URL 자체가 복원 수단          |
+| 입력 중인 제목·Dialog 열림           | React state                 | 기본적으로 없음               |
 | 여러 패널이 공유하는 선택·Bulk panel | Context `ui-state/` Zustand | 새로고침 후 불필요하므로 없음 |
-| Sidebar 접힘·화면 밀도 | `shared/ui-state/` Zustand | localStorage allowlist에 저장 |
+| Sidebar 접힘·화면 밀도               | `shared/ui-state/` Zustand  | localStorage allowlist에 저장 |
 
 ### 순수한 Zustand 예시
 
@@ -314,13 +314,13 @@ Workspace UI 상태도 전환 시 함께 reset한다. 로그아웃 시 `provider
 
 ### 최소 테스트 계약
 
-| 대상 | 반드시 확인할 내용 |
-| --- | --- |
-| Query key | Workspace 격리, parameter 정규화, collection/detail prefix |
-| Command cache 처리 | 관련 목록 전체와 변경된 상세만 invalidation/update |
-| Zustand | Action 상태 전이, selector 결과, reset |
-| localStorage | round trip, malformed 폐기, migration, scope 격리 |
-| 세션 reset | React Query, Zustand, 활성 persistence scope 동시 초기화 |
+| 대상               | 반드시 확인할 내용                                         |
+| ------------------ | ---------------------------------------------------------- |
+| Query key          | Workspace 격리, parameter 정규화, collection/detail prefix |
+| Command cache 처리 | 관련 목록 전체와 변경된 상세만 invalidation/update         |
+| Zustand            | Action 상태 전이, selector 결과, reset                     |
+| localStorage       | round trip, malformed 폐기, migration, scope 격리          |
+| 세션 reset         | React Query, Zustand, 활성 persistence scope 동시 초기화   |
 
 ### SPA 운영 규칙
 

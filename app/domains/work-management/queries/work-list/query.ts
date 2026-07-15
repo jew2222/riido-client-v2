@@ -1,11 +1,11 @@
-import { queryOptions } from "@tanstack/react-query";
+import { queryOptions } from '@tanstack/react-query';
 
-import type { WorkListItem } from "../../model/work";
+import type { WorkListItem } from '../../model/work';
 import {
   normalizeWorkListFilters,
   workKeys,
   type WorkListFilters,
-} from "../query-keys";
+} from '../query-keys';
 
 export interface FetchWorkListInput {
   workspaceId: string;

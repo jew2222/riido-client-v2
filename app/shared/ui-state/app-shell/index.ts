@@ -6,4 +6,4 @@ export {
   type AppShellDensity,
   type AppShellUiPreferences,
   type AppShellUiState,
-} from "./app-shell-store";
+} from './app-shell-store';

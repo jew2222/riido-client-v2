@@ -40,5 +40,9 @@ export default tseslint.config(
       ],
     },
   },
+  {
+    files: ['scripts/**/*.mjs', '*.config.{js,ts}', 'codegen.ts'],
+    languageOptions: { globals: globals.node },
+  },
   prettier,
 );

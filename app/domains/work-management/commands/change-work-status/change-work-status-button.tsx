@@ -1,6 +1,6 @@
-import { Button } from "~/shared/ui";
+import { Button } from '~/shared/ui';
 
-import type { WorkStatus } from "../../model/work";
+import type { WorkStatus } from '../../model/work';
 
 export interface ChangeWorkStatusButtonProps {
   targetStatus: WorkStatus;
@@ -15,7 +15,7 @@ export function ChangeWorkStatusButton({
 }: ChangeWorkStatusButtonProps) {
   return (
     <Button disabled={pending} onClick={() => onChange(targetStatus)}>
-      {pending ? "변경 중…" : "상태 변경"}
+      {pending ? '변경 중…' : '상태 변경'}
     </Button>
   );
 }

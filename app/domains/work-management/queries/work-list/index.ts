@@ -3,5 +3,5 @@ export {
   type FetchWorkList,
   type FetchWorkListInput,
   type WorkListQueryOptionsInput,
-} from "./query";
-export { WorkListView } from "./work-list-view";
+} from './query';
+export { WorkListView } from './work-list-view';

@@ -1,16 +1,14 @@
-import { mutationOptions, type QueryClient } from "@tanstack/react-query";
+import { mutationOptions, type QueryClient } from '@tanstack/react-query';
 
-import type { WorkStatus } from "../../model/work";
-import { workKeys, workMutationKeys } from "../../queries/query-keys";
+import type { WorkStatus } from '../../model/work';
+import { workKeys, workMutationKeys } from '../../queries/query-keys';
 
 export interface ChangeWorkStatusInput {
   workId: string;
   status: WorkStatus;
 }
 
-export type ChangeWorkStatus = (
-  input: ChangeWorkStatusInput,
-) => Promise<void>;
+export type ChangeWorkStatus = (input: ChangeWorkStatusInput) => Promise<void>;
 
 export async function invalidateAfterWorkStatusChange(
   queryClient: QueryClient,
@@ -31,13 +29,11 @@ export interface ChangeWorkStatusMutationOptionsInput {
   changeWorkStatus: ChangeWorkStatus;
 }
 
-export function changeWorkStatusMutationOptions(
-  {
-    workspaceId,
-    queryClient,
-    changeWorkStatus,
-  }: ChangeWorkStatusMutationOptionsInput,
-) {
+export function changeWorkStatusMutationOptions({
+  workspaceId,
+  queryClient,
+  changeWorkStatus,
+}: ChangeWorkStatusMutationOptionsInput) {
   return mutationOptions({
     mutationKey: workMutationKeys.changeStatus(workspaceId),
     mutationFn: changeWorkStatus,

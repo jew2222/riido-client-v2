@@ -1,8 +1,8 @@
 export const workStatuses = [
-  "ready",
-  "in-progress",
-  "completed",
-  "cancelled",
+  'ready',
+  'in-progress',
+  'completed',
+  'cancelled',
 ] as const;
 
 export type WorkStatus = (typeof workStatuses)[number];

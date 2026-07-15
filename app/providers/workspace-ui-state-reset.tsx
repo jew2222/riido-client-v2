@@ -1,6 +1,6 @@
-import { useEffect } from "react";
+import { useEffect } from 'react';
 
-import { useWorkBoardUiStore } from "~/domains/work-management";
+import { useWorkBoardUiStore } from '~/domains/work-management';
 
 export function resetWorkspaceUiState(): void {
   useWorkBoardUiStore.getState().resetWorkBoardUi();

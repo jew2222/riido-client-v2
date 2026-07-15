@@ -1,2 +1,2 @@
-export { createGraphQLClient, type GraphQLClientConfig } from "./client";
-export * from "./generated";
+export { createGraphQLClient, type GraphQLClientConfig } from './client';
+export * from './generated';

@@ -23,14 +23,14 @@ Do not introduce a preferred folder taxonomy before understanding the current ar
 
 Create a short ownership table for each new or changed state.
 
-| Question | Owner |
-| --- | --- |
-| Is the backend authoritative? | Server-state cache after API mapping |
-| Must a URL be shareable or reopenable? | Router params/search params |
-| Is it used by one component or a nearby subtree? | Component state |
-| Is it mutable UI state shared by distant components? | Shared UI store |
-| Must it survive reload or a later visit? | Persistence snapshot attached to the runtime owner |
-| Can it be calculated from existing state? | Derive it; do not store a duplicate |
+| Question                                             | Owner                                              |
+| ---------------------------------------------------- | -------------------------------------------------- |
+| Is the backend authoritative?                        | Server-state cache after API mapping               |
+| Must a URL be shareable or reopenable?               | Router params/search params                        |
+| Is it used by one component or a nearby subtree?     | Component state                                    |
+| Is it mutable UI state shared by distant components? | Shared UI store                                    |
+| Must it survive reload or a later visit?             | Persistence snapshot attached to the runtime owner |
+| Can it be calculated from existing state?            | Derive it; do not store a duplicate                |
 
 Stop and resolve ownership when two mechanisms would both become authoritative.
 

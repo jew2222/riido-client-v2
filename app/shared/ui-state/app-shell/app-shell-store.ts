@@ -1,6 +1,6 @@
-import { create } from "zustand";
+import { create } from 'zustand';
 
-export type AppShellDensity = "comfortable" | "compact";
+export type AppShellDensity = 'comfortable' | 'compact';
 
 export interface AppShellUiPreferences {
   sidebarCollapsed: boolean;
@@ -16,7 +16,7 @@ export interface AppShellUiState extends AppShellUiPreferences {
 
 export const defaultAppShellUiPreferences: Readonly<AppShellUiPreferences> = {
   sidebarCollapsed: false,
-  density: "comfortable",
+  density: 'comfortable',
 };
 
 export const useAppShellUiStore = create<AppShellUiState>((set) => ({

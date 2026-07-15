@@ -19,12 +19,12 @@ export function createWorkspacePersistenceKey(
   const normalizedResource = resource.trim();
   if (!/^[a-z0-9-]+$/.test(normalizedResource)) {
     throw new Error(
-      "Persistence resource names must use lowercase letters, numbers, and hyphens.",
+      'Persistence resource names must use lowercase letters, numbers, and hyphens.',
     );
   }
 
-  const userId = requireKeySegment(scope.userId, "userId");
-  const workspaceId = requireKeySegment(scope.workspaceId, "workspaceId");
+  const userId = requireKeySegment(scope.userId, 'userId');
+  const workspaceId = requireKeySegment(scope.workspaceId, 'workspaceId');
 
   return `riido:v2:user:${userId}:workspace:${workspaceId}:${normalizedResource}`;
 }

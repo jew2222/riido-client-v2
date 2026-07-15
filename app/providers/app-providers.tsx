@@ -1,9 +1,9 @@
-import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { useState, type PropsWithChildren } from "react";
-import type { WorkspacePersistenceScope } from "~/shared/persistence";
+import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
+import { useState, type PropsWithChildren } from 'react';
+import type { WorkspacePersistenceScope } from '~/shared/persistence';
 
-import { AppShellPreferencesSync } from "./app-shell-preferences-sync";
-import { WorkspaceUiStateReset } from "./workspace-ui-state-reset";
+import { AppShellPreferencesSync } from './app-shell-preferences-sync';
+import { WorkspaceUiStateReset } from './workspace-ui-state-reset';
 
 interface AppProvidersProps extends PropsWithChildren {
   persistenceScope?: WorkspacePersistenceScope;
@@ -29,9 +29,7 @@ export function AppProviders({
     <QueryClientProvider client={queryClient}>
       {persistenceScope ? (
         <>
-          <WorkspaceUiStateReset
-            workspaceId={persistenceScope.workspaceId}
-          />
+          <WorkspaceUiStateReset workspaceId={persistenceScope.workspaceId} />
           <AppShellPreferencesSync scope={persistenceScope} />
         </>
       ) : null}
