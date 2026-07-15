@@ -1,4 +1,6 @@
-import i18n, { type AppLocale } from './index';
+import i18n from 'i18next';
+
+import type { AppLocale } from './config';
 
 // 판단은 stable code, 표시는 이 resolver. stable code -> locale label.
 // 사용자 생성 콘텐츠(직접 지은 이름 등)는 번역하지 않고 원문을 그대로 쓴다.
